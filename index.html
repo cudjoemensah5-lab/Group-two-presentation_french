@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC 109 · Group 2 · Week 2 · Voice Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:       #007A7C;
+  --teal-light: #00AAAC;
+  --teal-dim:   #004E50;
+  --navy:       #0D1B2A;
+  --navy2:      #1A2F45;
+  --orange:     #E8591A;
+  --orange-dim: #B8400E;
+  --gold:       #F0A800;
+  --gold-dim:   #C07800;
+  --green:      #1DB954;
+  --white:      #F8F9FA;
+  --grey1:      #E2E8ED;
+  --grey2:      #9AAABB;
+  --text:       #D8E4EE;
+  --card-bg:    rgba(13,27,42,0.92);
+  --glow-teal:  0 0 30px rgba(0,170,172,0.35);
+  --glow-orange:0 0 30px rgba(232,89,26,0.4);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BG ─────────────────────────────────────────── */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(0,122,124,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(232,89,26,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(13,27,42,0.6) 0%, transparent 70%),
+    var(--navy);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(0,170,172,0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,170,172,0.8) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.wrapper { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* ── HEADER ──────────────────────────────────────────────── */
+header {
+  padding: 36px 0 28px;
+  display: flex; align-items: center; gap: 20px;
+  border-bottom: 1px solid rgba(0,170,172,0.2);
+  margin-bottom: 32px;
+}
+.logo-block {
+  width: 60px; height: 60px; border-radius: 14px;
+  background: var(--teal); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: white;
+  flex-shrink: 0; box-shadow: var(--glow-teal);
+  letter-spacing: -1px;
+}
+.header-text h1 {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(18px,3vw,26px);
+  color: white; line-height: 1.1;
+}
+.header-text .sub {
+  font-size: 13px; color: var(--teal-light); margin-top: 4px;
+  font-family: 'Space Mono', monospace; letter-spacing: 0.5px;
+}
+.header-badge {
+  margin-left: auto; background: var(--orange); color: white;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  padding: 6px 14px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ── PROGRESS BAR ────────────────────────────────────────── */
+.progress-strip {
+  background: rgba(255,255,255,0.05); border-radius: 8px;
+  padding: 14px 20px; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 14px;
+  border: 1px solid rgba(0,170,172,0.15);
+}
+.progress-strip .label { font-size: 12px; color: var(--grey2); font-family:'Space Mono',monospace; white-space:nowrap; }
+.progress-bar-outer { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow:hidden; }
+.progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-light)); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
+.progress-count { font-size: 12px; color: var(--teal-light); font-family:'Space Mono',monospace; white-space:nowrap; }
+
+/* ── MEMBER NAV ──────────────────────────────────────────── */
+.member-nav {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+}
+.member-btn {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--grey2); padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+  transition: all 0.2s; white-space: nowrap;
+}
+.member-btn:hover { background: rgba(0,170,172,0.15); color: var(--teal-light); border-color: var(--teal); }
+.member-btn.active { background: var(--teal); color: white; border-color: var(--teal-light); box-shadow: var(--glow-teal); }
+
+/* ── MAIN CARD ───────────────────────────────────────────── */
+.main-card {
+  background: var(--card-bg); border-radius: 20px;
+  border: 1px solid rgba(0,170,172,0.25);
+  overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: cardIn 0.4s ease;
+}
+@keyframes cardIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+
+.card-header {
+  background: linear-gradient(135deg, var(--teal-dim) 0%, var(--navy2) 100%);
+  padding: 24px 28px; display: flex; align-items: flex-start; justify-content: space-between;
+  border-bottom: 2px solid rgba(0,170,172,0.3);
+}
+.card-header-left .scene-tag {
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  color: var(--teal-light); letter-spacing: 1px; text-transform: uppercase;
+  background: rgba(0,170,172,0.15); padding: 4px 10px; border-radius: 4px;
+  display: inline-block; margin-bottom: 8px;
+}
+.card-header-left h2 {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(20px,3vw,28px);
+  color: white; line-height: 1.1;
+}
+.card-header-left .role {
+  font-size: 13px; color: var(--grey2); margin-top: 5px;
+}
+.card-number {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 36px;
+  color: rgba(255,255,255,0.15); line-height: 1; flex-shrink: 0;
+}
+
+/* ── INFO STRIP ──────────────────────────────────────────── */
+.info-strip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: rgba(0,170,172,0.15); border-bottom: 1px solid rgba(0,170,172,0.2);
+}
+.info-cell {
+  padding: 10px 20px; background: rgba(13,27,42,0.7);
+}
+.info-cell .info-label { font-size: 10px; color: var(--gold); font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:0.5px; }
+.info-cell .info-val { font-size: 12px; color: var(--text); margin-top: 2px; font-style: italic; }
+
+/* ── MINDSET ─────────────────────────────────────────────── */
+.mindset-bar {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, rgba(240,168,0,0.12), rgba(240,168,0,0.05));
+  border-left: 3px solid var(--gold); margin: 16px 20px; border-radius: 0 8px 8px 0;
+  font-size: 13px; font-style: italic; color: var(--gold); font-weight: 500;
+}
+.mindset-bar span { font-family:'Space Mono',monospace; font-weight:700; font-style:normal; font-size:10px; margin-right:6px; }
+
+/* ── COACH NOTES ─────────────────────────────────────────── */
+.coach-section { padding: 0 20px 16px; }
+.coach-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+  color: var(--grey2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+}
+.coach-list { display: flex; flex-direction: column; gap: 6px; }
+.coach-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: rgba(255,255,255,0.03); border-radius: 6px; padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px; color: var(--text); line-height: 1.5;
+}
+.coach-arrow { color: var(--teal-light); flex-shrink: 0; font-family:'Space Mono',monospace; font-size:12px; margin-top:1px; }
+
+/* ── LINES SECTION ───────────────────────────────────────── */
+.lines-section { padding: 0 20px 20px; }
+.line-block { margin-bottom: 16px; }
+.line-section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--teal-dim); padding: 7px 14px; border-radius: 6px 6px 0 0;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+  color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.slide-badge {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  color: var(--teal-light); background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 3px;
+}
+.dialogue-box {
+  background: rgba(0,122,124,0.08); border: 1px solid rgba(0,170,172,0.25);
+  border-top: none; border-radius: 0 0 6px 6px; overflow: hidden;
+}
+.dialogue-row {
+  display: flex; gap: 0; border-bottom: 1px solid rgba(0,170,172,0.12);
+}
+.dialogue-row:last-child { border-bottom: none; }
+.d-label {
+  width: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 10px;
+  background: rgba(0,170,172,0.12); border-right: 1px solid rgba(0,170,172,0.15);
+}
+.d-label.fr { color: var(--teal-light); }
+.d-label.en { color: #7AABCC; }
+.d-label.say { color: var(--grey2); font-size: 9px; }
+.d-content { padding: 10px 14px; flex: 1; }
+.d-content.fr-text {
+  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+  color: white; line-height: 1.55;
+}
+.d-content.en-text { font-size: 13px; color: #9ABDD0; line-height: 1.5; }
+.d-content.say-text { font-size: 12px; color: var(--grey2); font-style: italic; line-height: 1.45; }
+
+/* ── VOICE CONTROLS ──────────────────────────────────────── */
+.voice-panel {
+  background: rgba(0,0,0,0.3); border-top: 1px solid rgba(0,170,172,0.2);
+  padding: 20px 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.btn-voice {
+  display: flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px;
+  border: none; cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.btn-voice::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.2s;
+}
+.btn-voice:hover::after { opacity: 1; }
+.btn-voice:active { transform: scale(0.97); }
+
+.btn-play { background: var(--teal); color: white; box-shadow: var(--glow-teal); }
+.btn-play.speaking { background: var(--teal-dim); animation: pulse-teal 1s ease-in-out infinite; }
+@keyframes pulse-teal { 0%,100%{box-shadow:0 0 15px rgba(0,170,172,0.3)} 50%{box-shadow:0 0 40px rgba(0,170,172,0.7)} }
+
+.btn-slow { background: rgba(240,168,0,0.15); color: var(--gold); border: 1px solid rgba(240,168,0,0.3); }
+.btn-slow:hover { background: rgba(240,168,0,0.25); }
+.btn-slow.active { background: var(--gold-dim); color: white; }
+
+.btn-stop { background: rgba(232,89,26,0.15); color: var(--orange); border: 1px solid rgba(232,89,26,0.3); }
+.btn-stop:hover { background: rgba(232,89,26,0.25); }
+
+.btn-next { background: var(--orange); color: white; box-shadow: var(--glow-orange); margin-left: auto; }
+
+.btn-coach {
+  background: rgba(29,185,84,0.15); color: var(--green);
+  border: 1px solid rgba(29,185,84,0.3);
+}
+.btn-coach:hover { background: rgba(29,185,84,0.25); }
+
+/* ── SPEAKING INDICATOR ──────────────────────────────────── */
+.speaking-indicator {
+  display: none; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace; font-size: 11px; color: var(--teal-light);
+}
+.speaking-indicator.active { display: flex; }
+.wave-bars { display: flex; gap: 2px; align-items: flex-end; height: 16px; }
+.wave-bar {
+  width: 3px; background: var(--teal-light); border-radius: 2px;
+  animation: wave 0.8s ease-in-out infinite;
+}
+.wave-bar:nth-child(1){height:4px;  animation-delay:0s}
+.wave-bar:nth-child(2){height:10px; animation-delay:0.1s}
+.wave-bar:nth-child(3){height:16px; animation-delay:0.2s}
+.wave-bar:nth-child(4){height:10px; animation-delay:0.3s}
+.wave-bar:nth-child(5){height:6px;  animation-delay:0.4s}
+@keyframes wave { 0%,100%{transform:scaleY(0.4)} 50%{transform:scaleY(1)} }
+
+/* ── HIGHLIGHT ACTIVE LINE ───────────────────────────────── */
+.line-block.active .line-section-head { background: var(--teal); }
+.line-block.active .dialogue-box { border-color: rgba(0,170,172,0.5); box-shadow: 0 0 20px rgba(0,170,172,0.15); }
+.line-block.active .d-content.fr-text { color: #AAFFFF; }
+
+/* ── SCORE / COACH FEEDBACK ──────────────────────────────── */
+.feedback-box {
+  margin: 0 20px 20px; padding: 14px 18px; border-radius: 10px;
+  background: rgba(29,185,84,0.08); border: 1px solid rgba(29,185,84,0.25);
+  font-size: 13px; line-height: 1.6; color: var(--text); display: none;
+}
+.feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+.feedback-box .fb-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px;
+  color: var(--green); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ── RATE CONTROL ────────────────────────────────────────── */
+.rate-control { display: flex; align-items: center; gap: 8px; }
+.rate-control label { font-size: 11px; color: var(--grey2); font-family:'Space Mono',monospace; }
+.rate-control input[type=range] {
+  width: 90px; accent-color: var(--teal-light); cursor: pointer;
+}
+.rate-val { font-family:'Space Mono',monospace; font-size:11px; color:var(--teal-light); width:28px; }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  text-align: center; padding: 28px 0 0;
+  font-size: 12px; color: rgba(255,255,255,0.2);
+  font-family: 'Space Mono', monospace; border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 40px;
+}
+
+/* ── TOOLTIP ─────────────────────────────────────────────── */
+[data-tip] { position: relative; }
+[data-tip]::before {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%); background: #111; color: white; font-size: 11px;
+  padding: 4px 10px; border-radius: 5px; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s; font-family: 'DM Sans', sans-serif;
+}
+[data-tip]:hover::before { opacity: 1; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:600px){
+  .info-strip{grid-template-columns:1fr;}
+  .btn-next{margin-left:0;}
+  .voice-panel{gap:8px;}
+  .btn-voice{padding:9px 14px;font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+
+<div class="wrapper">
+
+<!-- HEADER -->
+<header>
+  <div class="logo-block">HO</div>
+  <div class="header-text">
+    <h1>BGEC 109 · Group 2 · Week 2 Voice Coach</h1>
+    <div class="sub">Se présenter et présenter quelqu'un · Semaine 2 · UPSA 2025/2026</div>
+  </div>
+  <div class="header-badge">🎙 LIVE COACH</div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-strip">
+  <span class="label">PROGRESS</span>
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <span class="progress-count" id="progressCount">0 / 11</span>
+</div>
+
+<!-- MEMBER NAV -->
+<div class="member-nav" id="memberNav"></div>
+
+<!-- MAIN CARD -->
+<div class="main-card" id="mainCard">
+
+  <div class="card-header">
+    <div class="card-header-left">
+      <div class="scene-tag" id="sceneTag">SCENE 1</div>
+      <h2 id="cardName">Loading...</h2>
+      <div class="role" id="cardRole"></div>
+    </div>
+    <div class="card-number" id="cardNum">1/11</div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-cell">
+      <div class="info-label">📋 Slide Reference</div>
+      <div class="info-val" id="infoSlide">—</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">🎬 Camera Cue</div>
+      <div class="info-val" id="infoCam">—</div>
+    </div>
+  </div>
+
+  <div class="mindset-bar">
+    <span>MINDSET</span>
+    <span id="mindsetText">—</span>
+  </div>
+
+  <div class="coach-section">
+    <div class="coach-title">🎯 Delivery Coach Notes</div>
+    <div class="coach-list" id="coachList"></div>
+  </div>
+
+  <div class="lines-section" id="linesSection"></div>
+
+  <div class="feedback-box" id="feedbackBox">
+    <div class="fb-title">✅ Coach Feedback</div>
+    <div id="feedbackText"></div>
+  </div>
+
+  <div class="voice-panel">
+    <button class="btn-voice btn-play" id="btnPlay" onclick="speakCurrent()" data-tip="Read all French lines aloud">
+      ▶ Read Lines
+    </button>
+    <button class="btn-voice btn-coach" onclick="speakCoach()" data-tip="Hear coaching notes">
+      🎯 Hear Coach
+    </button>
+    <button class="btn-voice btn-slow" id="btnSlow" onclick="toggleSlow()" data-tip="Slow mode (50% speed)">
+      🐢 Slow Mode
+    </button>
+    <button class="btn-voice btn-stop" onclick="stopSpeech()" data-tip="Stop speaking">
+      ■ Stop
+    </button>
+
+    <div class="rate-control" data-tip="Adjust speed">
+      <label>SPEED</label>
+      <input type="range" id="rateSlider" min="0.4" max="1.4" step="0.05" value="0.85" oninput="updateRate(this.value)">
+      <span class="rate-val" id="rateVal">0.85</span>
+    </div>
+
+    <div class="speaking-indicator" id="speakInd">
+      <div class="wave-bars">
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div>
+      </div>
+      Speaking…
+    </div>
+
+    <button class="btn-voice btn-next" id="btnNext" onclick="nextCard()" data-tip="Next member">
+      Next Member →
+    </button>
+  </div>
+
+</div><!-- /main-card -->
+
+<footer>HangOut Publications · BGEC 109 Group 2 · Week 2 · Voice Coach · 2025/2026</footer>
+</div><!-- /wrapper -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// SCRIPT DATA
+// ═══════════════════════════════════════════════════════════
+const members = [
+{
+  name: "JUSTICE KWASI KUNYE", number:"1/11", index:"10339171",
+  scene:"SCENE 1 — INTRODUCTION", role:"Host / Narrator",
+  slide:"Slides 1–2: Lesson title + Objectives",
+  cam:"Stand in front of camera. Smile and speak directly to lens. You open the video.",
+  mindset:"You set the tone for the whole group. Be warm, confident and welcoming.",
+  coach:[
+    "Slide 1 title: 'Se présenter et présenter quelqu'un' — say it clearly and proudly",
+    "Slide 2 lists 3 objectives — count them on your fingers as you name each one",
+    "Speak 30% SLOWER than feels natural — let every French word land",
+    "Pause after 'Bonjour à tous!' — hold the smile before continuing",
+    "End with a warm gesture toward the group — signal the lesson is starting",
+  ],
+  lines:[
+    {sec:"OPEN THE VIDEO", slide:"[ Slide 1 ]",
+     fr:"Bonjour à tous ! Je m'appelle Justice Kwasi Kunye et je suis étudiant à l'UPSA.",
+     en:"Hello everyone! My name is Justice Kwasi Kunye and I am a student at UPSA.",
+     say:"BON-jour [big smile + eye contact] ... l'UP-SA [say it proudly]"},
+    {sec:"INTRODUCE THE LESSON", slide:"[ Slide 1 ]",
+     fr:"Aujourd'hui, avec mes camarades du Groupe 2, nous allons vous présenter notre leçon de français de la semaine 2 : Se présenter et présenter quelqu'un !",
+     en:"Today, with my Group 2 classmates, we will present our Week 2 French lesson: Introducing yourself and someone else!",
+     say:"Se-pré-sen-ter — say each syllable clearly. Rise in pitch on 'quelqu'un!'"},
+    {sec:"LESSON OBJECTIVES", slide:"[ Slide 2 ]",
+     fr:"Dans cette leçon, nous allons apprendre à nous présenter, à parler de notre profession et nationalité, et à utiliser les adjectifs interrogatifs et possessifs. Bonne écoute !",
+     en:"In this lesson we will learn to introduce ourselves, talk about profession and nationality, and use interrogative and possessive adjectives. Enjoy!",
+     say:"Count each objective on your fingers. Pause between each. End with a warm smile."},
+  ]
+},
+{
+  name:"ASENLE EMMANUEL", number:"2/11", index:"—",
+  scene:"SCENE 2 — DIALOGUE (AMA)", role:"Actor A — Ama (asks questions)",
+  slide:"Slide 3: Ama and Kouma dialogue",
+  cam:"Face ADONGO (Kouma). You are Ama. Casual classmate conversation.",
+  mindset:"You are Ama — curious, friendly, meeting Kouma for the first time. Keep it natural.",
+  coach:[
+    "Slide 3 — your lines are ALL of Ama's lines",
+    "'Tu t'appelles comment?' — tilt your head, sound genuinely curious",
+    "On 'Enchantée!' — hand on chest. You are genuinely pleased to meet him",
+    "'Tu as quel âge?' — casual and warm, not interrogative",
+    "'Et tu viens d'où?' — lean slightly forward to show real interest",
+    "Informal throughout — relax body, make natural eye contact with partner",
+  ],
+  lines:[
+    {sec:"LINE 1 — OPEN + ASK NAME", slide:"[ Slide 3 ]",
+     fr:"Bonjour ! Tu t'appelles comment ?",
+     en:"Hello! What's your name?",
+     say:"'Bon-JOUR' — warm and open. Rise slightly on 'comment?'"},
+    {sec:"LINE 2 — INTRODUCE YOURSELF", slide:"[ Slide 3 ]",
+     fr:"Moi, je m'appelle Ama. Enchantée !",
+     en:"My name is Ama. Pleased to meet you!",
+     say:"Stress 'Moi'. Big smile on 'Enchantée!'"},
+    {sec:"LINE 3 — ASK PROFESSION + AGE", slide:"[ Slide 3 ]",
+     fr:"Oui, je suis étudiante en informatique. Et toi ? Tu as quel âge ?",
+     en:"Yes, I'm a computer science student. And you? How old are you?",
+     say:"Pause naturally between 'Et toi?' and 'Tu as quel âge?'"},
+    {sec:"LINE 4 — GIVE AGE + ASK ORIGIN", slide:"[ Slide 3 ]",
+     fr:"J'ai 18 ans. Et tu viens d'où ?",
+     en:"I'm 18. And where are you from?",
+     say:"'Et tu viens d'OÙ?' — stress 'd'où', lean forward slightly."},
+    {sec:"LINE 5 — CLOSE DIALOGUE", slide:"[ Slide 3 ]",
+     fr:"Oh, moi aussi, je viens de Ho. Oui, je parle éwé.",
+     en:"Oh, me too, I'm from Ho. Yes, I speak Ewe.",
+     say:"'Moi AUSSI' — emphasise 'aussi'. Smile warmly on 'je parle éwé.'"},
+  ]
+},
+{
+  name:"ADONGO", number:"3/11", index:"10344514",
+  scene:"SCENE 2 — DIALOGUE (KOUMA)", role:"Actor B — Kouma (responds)",
+  slide:"Slide 3: Ama and Kouma dialogue",
+  cam:"Face ASENLE (Ama). You are Kouma. React naturally to everything Ama says.",
+  mindset:"You are Kouma — friendly, surprised by the Ewe connection. Keep it real.",
+  coach:[
+    "Slide 3 — your lines are ALL of Kouma's lines",
+    "'Je m'appelle Kouma. Et toi?' — genuine and warm, not robotic",
+    "'Enchanté!' — your emotional peak here. Smile fully",
+    "On 'J'ai 19 ans' — casual and natural, not reading from a script",
+    "'Wow! Tu parles éwé?' — sound genuinely surprised and delighted",
+    "Listen actively to Ama — nod and react between your lines",
+  ],
+  lines:[
+    {sec:"LINE 1 — RESPOND + GIVE NAME", slide:"[ Slide 3 ]",
+     fr:"Bonjour ! Je m'appelle Kouma. Et toi ?",
+     en:"Hello! My name is Kouma. And you?",
+     say:"Warm and open. 'Et toi?' — genuine curiosity, slight head tilt."},
+    {sec:"LINE 2 — REACT + CONFIRM STUDENT", slide:"[ Slide 3 ]",
+     fr:"Enchanté ! Tu es étudiante ?",
+     en:"Pleased to meet you! Are you a student?",
+     say:"'En-chan-TÉ!' — big genuine smile."},
+    {sec:"LINE 3 — GIVE PROFESSION + AGE", slide:"[ Slide 3 ]",
+     fr:"Moi, je suis étudiant en médecine. J'ai 19 ans. Et toi ?",
+     en:"I'm a medical student. I'm 19. And you?",
+     say:"Stress 'mé-de-CINE' proudly. Casual on 'J'ai 19 ans.'"},
+    {sec:"LINE 4 — GIVE ORIGIN + REACT", slide:"[ Slide 3 ]",
+     fr:"Je viens de Glidzi. Wow ! Tu parles éwé ?",
+     en:"I'm from Glidzi. Wow! Do you speak Ewe?",
+     say:"'WOW!' — genuine surprise. Big eyes, lean forward."},
+  ]
+},
+{
+  name:"GIBRIL LOIS", number:"4/11", index:"10344500",
+  scene:"SCENE 3 — USEFUL EXPRESSIONS", role:"Expression Presenter",
+  slide:"Slide 7 (Take note): Self-introduction expressions",
+  cam:"Face camera. Have slide 7 visible. Walk through each expression clearly.",
+  mindset:"You are giving students their core vocabulary toolkit. Be clear and thorough.",
+  coach:[
+    "Slide 7 lists 6 key expression formulas — present ALL 6",
+    "Je m'appelle + nom/prénom — use your own name as a live example",
+    "J'ai + âge — example: J'ai 19 ans",
+    "Je suis + adjectif de nationalité — example: Je suis ghanéen(ne)",
+    "Je suis + profession + à/chez + lieu de travail",
+    "Je parle + langues / J'habite + ville / Je viens de + ville d'origine",
+    "Speak slowly — this is the slide students write in their notes",
+  ],
+  lines:[
+    {sec:"INTRODUCE EXPRESSIONS", slide:"[ Slide 7 ]",
+     fr:"Merci ! Je m'appelle Gibril Lois. Pour se présenter en français, voici des expressions utiles.",
+     en:"Thank you! My name is Gibril Lois. To introduce yourself in French, here are useful expressions.",
+     say:"Hold up ONE finger for expression 1. Use your own name as a live example."},
+    {sec:"EXPRESSIONS 1–3", slide:"[ Slide 7 ]",
+     fr:"Première expression : Je m'appelle — suivi de votre nom. Deuxième : J'ai — suivi de votre âge. Troisième : Je suis — adjectif de nationalité. Exemple : Je suis ghanéen.",
+     en:"First: My name is — your name. Second: I am — your age. Third: I am — nationality. Example: I am Ghanaian.",
+     say:"Count on fingers: 1, 2, 3. Give each example clearly."},
+    {sec:"EXPRESSIONS 4–6", slide:"[ Slide 7 ]",
+     fr:"Quatrième : Je suis — profession et lieu de travail. Cinquième : Je parle — vos langues. Sixième : J'habite — votre ville. Et : Je viens de — votre ville d'origine.",
+     en:"Fourth: I am — profession and workplace. Fifth: I speak — your languages. Sixth: I live in — your city. And: I come from — your hometown.",
+     say:"Finish with a confident summary — hold up 6 fingers. Smile at camera."},
+  ]
+},
+{
+  name:"AZAMETI BENJAMIN", number:"5/11", index:"10344607",
+  scene:"SCENE 4 — INTRODUCING SOMEONE (AMINA)", role:"Actor — Amina · Slide 9",
+  slide:"Slide 9: Présenter quelqu'un — Amina, M. Kwame, Mamle",
+  cam:"Face your partner playing M. Kwame. You are Amina, introducing your friend Mamle.",
+  mindset:"You are the bridge between M. Kwame and Mamle. Formal with the boss, warm with your friend.",
+  coach:[
+    "Slide 9 — your lines are ALL of Amina's lines",
+    "'Bonjour M. Kwame! Comment allez-vous Monsieur?' — FORMAL. Straight posture.",
+    "'Je vous présente ma camarade Mamle' — proud and warm. Hand gesture toward Mamle.",
+    "'Elle a vingt ans, s'il vous plaît' — clear and respectful",
+    "'Mamle, parle!' — turn to her, half-joking, casual between friends",
+    "'S'il vous plaît, Patron, nous avons cours maintenant. Au revoir!' — decisive. Save the scene!",
+  ],
+  lines:[
+    {sec:"LINE 1 — GREET THE BOSS", slide:"[ Slide 9 ]",
+     fr:"Bonjour M. Kwame ! Comment allez-vous Monsieur ?",
+     en:"Good morning Mr. Kwame! How are you, sir?",
+     say:"'Com-ment al-LEZ-vous' — formal and measured. Slight nod of head."},
+    {sec:"LINE 2 — INTRODUCE MAMLE", slide:"[ Slide 9 ]",
+     fr:"Je vais bien aussi. S'il vous plaît, je vous présente ma camarade Mamle.",
+     en:"I'm well too. Allow me to introduce my friend Mamle.",
+     say:"'Je vous PRÉ-sente' — clear and proud. Open hand gesture toward Mamle."},
+    {sec:"LINE 3 — ANSWER FOR MAMLE", slide:"[ Slide 9 ]",
+     fr:"Elle a vingt ans, s'il vous plaît.",
+     en:"She is twenty years old, sir.",
+     say:"Polite and clear. 'vingt ans' — stress 'vingt'."},
+    {sec:"LINE 4 — CUE MAMLE + EXIT", slide:"[ Slide 9 ]",
+     fr:"Mamle, parle ! S'il vous plaît, Patron, nous avons cours maintenant. Au revoir !",
+     en:"Mamle, speak up! Please, Boss, we have class now. Goodbye!",
+     say:"'Mamle, parle!' — turn to her with a smile. 'Au revoir!' — firm but polite wave."},
+  ]
+},
+{
+  name:"ABOAGYE DEDE GRACE", number:"6/11", index:"10344582",
+  scene:"SCENE 4 — INTRODUCING SOMEONE (MAMLE)", role:"Actor — Mamle (being introduced)",
+  slide:"Slide 9: Présenter quelqu'un — Mamle's lines",
+  cam:"Stand next to AZAMETI (Amina). You are Mamle. React naturally to being introduced.",
+  mindset:"You are new to the boss. Be polite, gracious, and proud of your identity.",
+  coach:[
+    "Slide 9 — your lines are ALL of Mamle's lines",
+    "'Bonjour Monsieur! Ravie de vous connaître.' — formal, respectful, warm smile",
+    "'S'il vous plaît, je suis caribéenne.' — clear, direct, proud of your nationality",
+    "Stay in character while Amina and M. Kwame speak — nod, react, don't freeze",
+    "React to Amina's 'Mamle, parle!' with a small laugh before speaking",
+  ],
+  lines:[
+    {sec:"LINE 1 — RESPOND TO INTRODUCTION", slide:"[ Slide 9 ]",
+     fr:"Bonjour Monsieur ! Ravie de vous connaître.",
+     en:"Good morning sir! Delighted to meet you.",
+     say:"'Ra-VIE de vous con-naître' — warm and respectful. Small polite bow."},
+    {sec:"LINE 2 — GIVE NATIONALITY", slide:"[ Slide 9 ]",
+     fr:"S'il vous plaît, je suis caribéenne.",
+     en:"With pleasure, I am Caribbean.",
+     say:"Small laugh at Amina first, then turn back to M. Kwame with composure."},
+  ]
+},
+{
+  name:"ELISABETH YAMOAH", number:"7/11", index:"10344606",
+  scene:"SCENE 5 — INTERROGATIVE ADJECTIVES", role:"Grammar Explainer — Quel / Quelle",
+  slide:"Slides 13–14: Les adjectifs interrogatifs",
+  cam:"Hold a card with QUEL / QUELLE written on it. Point to each as you explain.",
+  mindset:"You are the grammar anchor for interrogative adjectives. Precise, clear, methodical.",
+  coach:[
+    "Slide 13: Quel/Quelle used to ask about identity, nationality, profession",
+    "They agree with gender (masc/fem) and number (singular/plural) of the noun",
+    "QUEL = masculine singular — example: Quel est ton nom?",
+    "QUELLE = feminine singular — example: Quelle est ta nationalité?",
+    "Speak at HALF speed. Draw the gender arrow visually with your hands.",
+  ],
+  lines:[
+    {sec:"INTRODUCE QUEL / QUELLE", slide:"[ Slide 13 ]",
+     fr:"Merci ! Je m'appelle Elisabeth Yamoah. Parlons des adjectifs interrogatifs : Quel et Quelle. Ces adjectifs servent à poser des questions sur l'identité, la nationalité ou la profession.",
+     en:"Thank you! My name is Elisabeth. Let's talk about interrogative adjectives. They ask about identity, nationality, or profession.",
+     say:"Hold up QUEL card. Speak slowly — students will write this."},
+    {sec:"QUEL — MASCULINE SINGULAR", slide:"[ Slide 13 ]",
+     fr:"Première forme : Quel — masculin singulier. Exemple : Quel est ton nom ? Quel âge as-tu ?",
+     en:"First form: Quel — masculine singular. Example: What is your name? How old are you?",
+     say:"Hold up ONE finger. 'Mas-cu-lin sin-gu-lier' — say each syllable clearly."},
+    {sec:"QUELLE — FEMININE SINGULAR", slide:"[ Slide 13 ]",
+     fr:"Deuxième forme : Quelle — féminin singulier. Exemple : Quelle est ta nationalité ? Quelle est ta profession ?",
+     en:"Second form: Quelle — feminine singular. Example: What is your nationality? What is your profession?",
+     say:"Hold up TWO fingers. Stress the '-e' ending of 'Quelle'. Contrast with 'Quel'."},
+  ]
+},
+{
+  name:"ARYEE MIDAS NII LOMOTEY", number:"8/11", index:"10344523",
+  scene:"SCENE 6 — NATIONALITY ADJECTIVES", role:"Grammar Explainer — Adjectifs de nationalité",
+  slide:"Slide 14: Adjectifs de nationalité — masculine/feminine",
+  cam:"Have the nationality adjectives table printed. Point to masculine/feminine columns.",
+  mindset:"You explain one of the trickiest rules in French. Slow, clear, with West African examples.",
+  coach:[
+    "Nationality adjectives change form based on gender of the person",
+    "They are ALWAYS written in small letters in French — not capitalised",
+    "Key endings: -ain/+e (africain/e), -ais/+e (togolais/e), -ois/+e (béninois/e)",
+    "-ien/+ne (ivoirien/ne), -éen/+ne (ghanéen/ne), -ian/+e (nigérian/e)",
+    "Always give BOTH forms — Il est... / Elle est...",
+    "Focus especially on ghanéen/ghanéenne — most relevant to your audience",
+  ],
+  lines:[
+    {sec:"INTRODUCE NATIONALITY ADJECTIVES", slide:"[ Slide 14 ]",
+     fr:"Merci ! Je m'appelle Aryee Midas Nii Lomotey. En français, les adjectifs de nationalité s'accordent avec le genre de la personne. Ils s'écrivent toujours en minuscules !",
+     en:"Thank you! In French, nationality adjectives agree with the gender of the person. They are always written in small letters!",
+     say:"'min-us-CULES' — stress this. It's a common mistake."},
+    {sec:"WEST AFRICAN EXAMPLES", slide:"[ Slide 14 ]",
+     fr:"Exemples : Il est ghanéen — Elle est ghanéenne. Il est togolais — Elle est togolaise. Il est ivoirien — Elle est ivoirienne.",
+     en:"Examples: He/She is Ghanaian. He/She is Togolese. He/She is Ivorian.",
+     say:"Left hand = masculine, right hand = feminine. Pause between pairs."},
+    {sec:"THE RULE SUMMARY", slide:"[ Slide 14 ]",
+     fr:"La règle : on ajoute généralement un e au féminin. Pour ivoirien — on double la consonne finale : ivoir-i-enne. Retenez bien !",
+     en:"The rule: generally add 'e' for feminine. For 'ivoirien' double the consonant: ivoir-i-enne.",
+     say:"Write '-enne' in the air with your finger. 'Retenez bien!' — confident look at camera."},
+  ]
+},
+{
+  name:"AHENKORA RICHARD AMEYAW", number:"9/11", index:"10344505",
+  scene:"SCENE 7 — POSSESSIVE ADJECTIVES", role:"Grammar Explainer — Mon / Ma / Mes",
+  slide:"Slide 19: Les adjectifs possessifs — 3 premières personnes",
+  cam:"Have the possessive adjectives table visible. Point to each cell as you explain.",
+  mindset:"You cover the trickiest grammar point of the lesson. Slow, confident, methodical.",
+  coach:[
+    "Possessive adjectives agree with the POSSESSED OBJECT, not the possessor",
+    "This is the key rule that confuses students — stress it clearly",
+    "MON (masc) / MA (fem) / MES (plural) = MY",
+    "TON (masc) / TA (fem) / TES (plural) = YOUR",
+    "SON (masc) / SA (fem) / SES (plural) = HIS or HER",
+    "Son/Sa means both his AND her — the object decides, not the person",
+  ],
+  lines:[
+    {sec:"INTRODUCE POSSESSIVE ADJECTIVES", slide:"[ Slide 19 ]",
+     fr:"Merci ! Je m'appelle Richard Ameyaw. Parlons des adjectifs possessifs. Attention — ils s'accordent avec le genre et le nombre de l'objet possédé, pas du possesseur !",
+     en:"Thank you! My name is Richard Ameyaw. Possessive adjectives agree with the POSSESSED OBJECT, not the possessor!",
+     say:"STOP HAND on 'Attention'. Point to 'objet possédé' — students will confuse this."},
+    {sec:"MON / MA / MES", slide:"[ Slide 19 ]",
+     fr:"Première personne — MOI : Mon frère, Ma sœur, Mes parents. Mon devant masculin, Ma devant féminin, Mes devant pluriel.",
+     en:"First person — ME: My brother, My sister, My parents. Mon before masculine, Ma before feminine, Mes before plural.",
+     say:"MON [left hand], MA [right hand], MES [both hands open]."},
+    {sec:"TON/TA/TES + SON/SA/SES", slide:"[ Slide 19 ]",
+     fr:"Deuxième personne — TOI : Ton frère, Ta sœur, Tes amis. Troisième personne : Son père, Sa mère, Ses enfants. Note : Son et Sa peuvent signifier his ou her !",
+     en:"Second person: Your brother, sister, friends. Third person: His/Her father, mother, children. Note: Son/Sa means both his AND her!",
+     say:"Stress the NOTE — raise finger. 'The OBJECT decides, not the person.'"},
+  ]
+},
+{
+  name:"FOSUHENE RANSFORD", number:"10/11", index:"10344443",
+  scene:"SCENE 8 — VERB CONJUGATION TABLE", role:"Grammar Explainer — Les verbes au présent",
+  slide:"Slide 17: Avoir, Être, S'appeler, Habiter, Aller, Venir de, Aimer, Fréquenter",
+  cam:"Have the verb conjugation table printed. Point to each verb and form clearly.",
+  mindset:"You give students the full verb arsenal for self-introduction. Precise and methodical.",
+  coach:[
+    "Slide 17 shows 8 verbs: Avoir, Être, S'appeler, Habiter, Aller, Fréquenter, Venir de, Aimer",
+    "Focus on the 4 most used: Être, S'appeler, Avoir, Habiter",
+    "Point to each pronoun + verb pair — 'Je SUIS... Tu ES...' — pause between each",
+    "S'appeler is reflexive — 'Je m'appelle, Tu t'appelles' — students forget the reflexive",
+    "Connect each verb to a practical introduction sentence",
+    "Speak at HALF speed — students are writing in their notes",
+  ],
+  lines:[
+    {sec:"INTRODUCE THE VERBS", slide:"[ Slide 17 ]",
+     fr:"Merci ! Je m'appelle Ransford Fosuhene. Voici les verbes essentiels pour se présenter en français au présent de l'indicatif.",
+     en:"Thank you! Here are the essential verbs for introducing yourself in French in the present tense.",
+     say:"Point to the table. Speak deliberately — this is reference content for students."},
+    {sec:"ÊTRE + S'APPELER", slide:"[ Slide 17 ]",
+     fr:"Le verbe ÊTRE : Je suis, Tu es, Il ou Elle est, Nous sommes, Vous êtes, Ils ou Elles sont. Le verbe S'APPELER : Je m'appelle, Tu t'appelles, Il ou Elle s'appelle.",
+     en:"TO BE: I am, You are, He/She is, We are, You are, They are. TO BE CALLED: My name is, Your name is, His/Her name is.",
+     say:"Say each form as a headline with a pause: 'Je SUIS [pause]... Tu ES [pause]...'"},
+    {sec:"AVOIR + HABITER + VENIR DE", slide:"[ Slide 17 ]",
+     fr:"Le verbe AVOIR : J'ai, Tu as, Il ou Elle a — utilisé pour l'âge ! Le verbe HABITER : J'habite, Tu habites. VENIR DE : Je viens de, Tu viens de.",
+     en:"TO HAVE: I have, You have, He/She has — used for age! TO LIVE: I live, you live. TO COME FROM: I come from, you come from.",
+     say:"'utilisé pour l'âge!' — hold up finger. Connect AVOIR to 'J'ai 19 ans' example."},
+  ]
+},
+{
+  name:"ANTHONY OBENG ACHEAMPONG", number:"11/11", index:"10344456",
+  scene:"SCENE 9 — CONCLUSION", role:"Conclusion — Closes the video",
+  slide:"Conclusion slide + all 11 members on screen",
+  cam:"All 11 members on screen. Anthony speaks, then EVERYONE waves 'Merci beaucoup!' together.",
+  mindset:"You close for the whole group. Bring maximum energy, warmth and pride. Make it memorable.",
+  coach:[
+    "Summarise what was covered — fingers: se présenter, présenter quelqu'un, adjectifs, verbes",
+    "Reference key expressions from slides 7 and 15 as you list what was learned",
+    "On 'merci de nous avoir regardés' — look DIRECTLY into the camera lens",
+    "Raise your hand to cue the rest of the group for the final wave",
+    "Everyone says 'Merci beaucoup!' together — make it big, fun and energetic",
+    "This is the last impression of the whole video — end with maximum positive energy",
+  ],
+  lines:[
+    {sec:"SUMMARY", slide:"[ Conclusion Slide ]",
+     fr:"Merci beaucoup Ransford ! Je m'appelle Anthony Obeng Acheampong. Dans cette vidéo, nous avons appris comment se présenter et présenter quelqu'un — les expressions essentielles, les adjectifs de nationalité, les adjectifs interrogatifs et possessifs, et la conjugaison des verbes au présent.",
+     en:"Thank you Ransford! In this video we learned how to introduce ourselves and others — key expressions, nationality adjectives, interrogative and possessive adjectives, and present-tense verb conjugation.",
+     say:"Tick on fingers: ex-pres-sions, ad-jec-tifs, pro-noms, ver-bes — one per finger."},
+    {sec:"CLOSE + GROUP WAVE", slide:"[ Conclusion Slide ]",
+     fr:"Au nom du Groupe 2 de BGEC 109, merci de nous avoir regardés. Nous espérons que vous avez appris quelque chose d'utile aujourd'hui. Bonne continuation et à bientôt ! Merci beaucoup !",
+     en:"On behalf of Group 2 of BGEC 109, thank you for watching. We hope you learned something useful today. Keep it up and see you soon! Thank you very much!",
+     say:"Eye contact on 'merci de nous avoir regardés'. RAISE HAND → cue GROUP WAVE on 'Merci beaucoup!'"},
+  ]
+},
+];
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let currentIdx = 0;
+let slowMode = false;
+let speechRate = 0.85;
+let synth = window.speechSynthesis;
+let currentUtter = null;
+let frVoice = null;
+let enVoice = null;
+let visited = new Set([0]);
+
+// ═══════════════════════════════════════════════════════════
+// VOICE INIT
+// ═══════════════════════════════════════════════════════════
+function loadVoices() {
+  const voices = synth.getVoices();
+  // French voice
+  frVoice = voices.find(v => v.lang.startsWith('fr')) ||
+            voices.find(v => v.lang.includes('FR')) || null;
+  // English voice
+  enVoice = voices.find(v => v.lang.startsWith('en-GB')) ||
+            voices.find(v => v.lang.startsWith('en')) || null;
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════
+function buildNav() {
+  const nav = document.getElementById('memberNav');
+  nav.innerHTML = '';
+  members.forEach((m, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'member-btn' + (i === currentIdx ? ' active' : '');
+    btn.textContent = (i + 1) + '. ' + m.name.split(' ')[0];
+    btn.onclick = () => goTo(i);
+    nav.appendChild(btn);
+  });
+}
+
+function renderCard() {
+  const m = members[currentIdx];
+
+  document.getElementById('sceneTag').textContent  = m.scene.split('—')[0].trim();
+  document.getElementById('cardName').textContent  = m.name;
+  document.getElementById('cardRole').textContent  = m.role + '  ·  Index: ' + m.index;
+  document.getElementById('cardNum').textContent   = m.number;
+  document.getElementById('infoSlide').textContent = m.slide;
+  document.getElementById('infoCam').textContent   = m.cam;
+  document.getElementById('mindsetText').textContent = m.mindset;
+
+  // Coach notes
+  const cl = document.getElementById('coachList');
+  cl.innerHTML = m.coach.map(c =>
+    `<div class="coach-item"><span class="coach-arrow">▸</span><span>${c}</span></div>`
+  ).join('');
+
+  // Lines
+  const ls = document.getElementById('linesSection');
+  ls.innerHTML = m.lines.map((line, i) => `
+    <div class="line-block" id="lb${i}">
+      <div class="line-section-head">
+        <span>${line.sec}</span>
+        <span class="slide-badge">${line.slide}</span>
+      </div>
+      <div class="dialogue-box">
+        <div class="dialogue-row">
+          <div class="d-label fr">F<br>R</div>
+          <div class="d-content fr-text">${line.fr}</div>
+        </div>
+        <div class="dialogue-row">
+          <div class="d-label en">E<br>N</div>
+          <div class="d-content en-text">${line.en}</div>
+        </div>
+        <div class="dialogue-row">
+          <div class="d-label say">SAY<br>IT</div>
+          <div class="d-content say-text">${line.say}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  hideFeedback();
+  updateProgress();
+  buildNav();
+
+  // Animate card
+  const card = document.getElementById('mainCard');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = 'cardIn 0.4s ease';
+
+  // Next button text
+  document.getElementById('btnNext').textContent =
+    currentIdx < members.length - 1 ? 'Next Member →' : '✓ All Done!';
+}
+
+function updateProgress() {
+  const pct = (visited.size / members.length * 100).toFixed(0);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = visited.size + ' / ' + members.length;
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function goTo(i) {
+  stopSpeech();
+  currentIdx = i;
+  visited.add(i);
+  renderCard();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function nextCard() {
+  if (currentIdx < members.length - 1) {
+    goTo(currentIdx + 1);
+  } else {
+    showFeedback("🎉 Félicitations! You've reviewed all 11 members of Group 2. Everyone is ready to record. Make sure to rehearse your lines 3 times before filming. Bonne chance !");
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SPEECH
+// ═══════════════════════════════════════════════════════════
+function speak(text, lang, rate, onEnd) {
+  if (!synth) { alert('Speech synthesis not supported in your browser.'); return; }
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang || 'fr-FR';
+  utter.rate = slowMode ? rate * 0.55 : rate;
+  utter.pitch = 1;
+  if (lang && lang.startsWith('fr') && frVoice) utter.voice = frVoice;
+  if (lang && lang.startsWith('en') && enVoice) utter.voice = enVoice;
+  utter.onstart = () => setSpeaking(true);
+  utter.onend = () => { setSpeaking(false); if(onEnd) onEnd(); };
+  utter.onerror = () => setSpeaking(false);
+  currentUtter = utter;
+  synth.speak(utter);
+}
+
+function setSpeaking(v) {
+  document.getElementById('speakInd').classList.toggle('active', v);
+  document.getElementById('btnPlay').classList.toggle('speaking', v);
+}
+
+function stopSpeech() {
+  synth.cancel();
+  setSpeaking(false);
+  clearAllActive();
+}
+
+function clearAllActive() {
+  document.querySelectorAll('.line-block.active').forEach(el => el.classList.remove('active'));
+}
+
+function updateRate(val) {
+  speechRate = parseFloat(val);
+  document.getElementById('rateVal').textContent = parseFloat(val).toFixed(2);
+}
+
+function toggleSlow() {
+  slowMode = !slowMode;
+  document.getElementById('btnSlow').classList.toggle('active', slowMode);
+}
+
+// Speak all French lines sequentially
+function speakCurrent() {
+  const m = members[currentIdx];
+  clearAllActive();
+  let idx = 0;
+
+  function speakLine(i) {
+    if (i >= m.lines.length) {
+      setSpeaking(false);
+      showFeedback(getCoachFeedback(m));
+      return;
+    }
+    // Highlight active line
+    clearAllActive();
+    const lb = document.getElementById('lb' + i);
+    if (lb) { lb.classList.add('active'); lb.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+
+    // Build text: section name + French line
+    const text = m.lines[i].fr;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    utter.rate = slowMode ? speechRate * 0.55 : speechRate;
+    utter.pitch = 1;
+    if (frVoice) utter.voice = frVoice;
+    utter.onstart = () => setSpeaking(true);
+    utter.onend = () => {
+      lb && lb.classList.remove('active');
+      // Brief pause between lines
+      setTimeout(() => speakLine(i + 1), 600);
+    };
+    utter.onerror = () => { setSpeaking(false); speakLine(i + 1); };
+    currentUtter = utter;
+    synth.speak(utter);
+  }
+  speakLine(0);
+}
+
+// Speak coaching notes
+function speakCoach() {
+  const m = members[currentIdx];
+  const coachText = 'Coaching notes for ' + m.name + '. ' +
+    'Mindset: ' + m.mindset + '. ' +
+    'Delivery tips: ' + m.coach.join('. ') + '.';
+  speak(coachText, 'en-GB', 0.9);
+}
+
+// ═══════════════════════════════════════════════════════════
+// FEEDBACK
+// ═══════════════════════════════════════════════════════════
+function getCoachFeedback(m) {
+  const tips = [
+    `Great job going through ${m.name.split(' ')[0]}'s lines! Here are your key reminders:`,
+    `📌 ${m.mindset}`,
+    `🎯 Focus point: ${m.coach[0]}`,
+    `💡 Before filming: practice each French line out loud at least 3 times.`,
+    `🎬 Camera tip: ${m.cam}`,
+  ];
+  return tips.join('<br><br>');
+}
+
+function showFeedback(html) {
+  const fb = document.getElementById('feedbackBox');
+  document.getElementById('feedbackText').innerHTML = html;
+  fb.classList.add('show');
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function hideFeedback() {
+  const fb = document.getElementById('feedbackBox');
+  fb.classList.remove('show');
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+renderCard();
+</script>
+</body>
+</html>
